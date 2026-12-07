@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="Um jogo de forca colorido, divertido e acessível para jogar com amigos.">
+  <title>Forca — jogo de palavras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=3" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Forca, início">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span>forca</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="topbar-note">um jogo de palavras para todo mundo</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.8 8.8 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen setup-screen" id="setup-screen" aria-labelledby="setup-title">
+        <div class="setup-copy">
+          <h1 id="setup-title">Business Challenge.<br><span class="headline-highlight">Semana 3</span></h1>
+          <div class="hero-doodle" aria-hidden="true">
+            <span class="doodle-star star-one">✳</span>
+            <span class="doodle-star star-two">✦</span>
+            <span class="doodle-line"></span>
+            <span class="doodle-face">☺</span>
+            <span class="doodle-spark">✦</span>
+          </div>
+        </div>
+
+        <form class="setup-card" id="setup-form" novalidate>
+          <div class="card-heading">
+            <div class="card-heading-icon" aria-hidden="true">✎</div>
+            <div>
+              <h2>Escolha a palavra</h2>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="secret-word">Palavra ou expressão secreta <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <input id="secret-word" name="secret-word" type="password" maxlength="60" autocomplete="off" placeholder="Ex.: pé de moleque" aria-describedby="word-help form-error" required>
+              <button class="reveal-button" id="reveal-toggle" type="button" aria-label="Mostrar palavra" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="hint">Dica <span class="optional-mark">(opcional)</span></label>
+            <input id="hint" name="hint" type="text" maxlength="100" autocomplete="off" placeholder="Ex.: É uma comida bem brasileira">
+          </div>
+
+          <fieldset class="field-group attempts-field">
+            <legend>Quantos erros até o fim?</legend>
+            <div class="attempt-options" role="group" aria-label="Número máximo de erros">
+              <label class="attempt-option"><input type="radio" name="max-errors" value="5"><span>5</span></label>
+              <label class="attempt-option"><input type="radio" name="max-errors" value="6"><span>6</span></label>
+              <label class="attempt-option"><input type="radio" name="max-errors" value="7" checked><span>7</span></label>
+              <label class="attempt-option"><input type="radio" name="max-errors" value="8"><span>8</span></label>
+            </div>
+          </fieldset>
+
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="primary-button start-button" type="submit">
+            Começar jogo <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" aria-labelledby="game-title" hidden>
+        <div class="game-topline">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Valendo!</span>
+            <h1 id="game-title">Salve nosso <span class="headline-highlight">amiguinho!</span></h1>
+          </div>
+          <button class="secondary-button restart-button" id="restart-button" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 7.3A6.5 6.5 0 1 1 3.7 12M4.2 3.5v3.8H8"></path></svg>
+            Reiniciar
+          </button>
+        </div>
+
+        <div class="game-layout">
+          <section class="game-card illustration-card" id="illustration-card" aria-label="Ilustração da forca">
+            <div class="card-top-row">
+              <span class="card-label">MISSÃO DE RESGATE</span>
+              <span class="round-badge"><span aria-hidden="true">✦</span> <span id="round-status">Sua vez!</span></span>
+            </div>
+            <div class="illustration-stage" id="illustration-stage" data-stage="0">
+              <div class="sky-decoration cloud cloud-one" aria-hidden="true"></div>
+              <div class="sky-decoration cloud cloud-two" aria-hidden="true"></div>
+              <svg class="gallows-art" viewBox="0 0 300 260" role="img" aria-labelledby="gallows-title gallows-desc">
+                <title id="gallows-title">A forca e um amiguinho que precisa ser salvo</title>
+                <desc id="gallows-desc">A forca já está montada e o amiguinho aparece aos poucos a cada erro.</desc>
+                <g class="gallows-lines" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+                  <path class="gallows-part" d="M32 224h176"></path>
+                  <path class="gallows-part" d="M74 224V38"></path>
+                  <path class="gallows-part" d="M74 38h112"></path>
+                  <path class="gallows-part" d="M186 38v40"></path>
+                </g>
+                <g class="buddy-art" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+                  <g class="buddy-part part-1">
+                    <circle class="buddy-head" cx="186" cy="101" r="25"></circle>
+                    <g class="buddy-face" stroke="none" fill="currentColor">
+                      <ellipse class="buddy-eye eye-left" cx="177" cy="99" rx="2.5" ry="3.5"></ellipse>
+                      <ellipse class="buddy-eye eye-right" cx="195" cy="99" rx="2.5" ry="3.5"></ellipse>
+                      <path class="buddy-mouth" d="M179 109q7 8 14 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+                      <path class="buddy-blush" d="M169 107h5m29 0h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+                    </g>
+                  </g>
+                  <path class="buddy-part part-2" d="M186 128v49"></path>
+                  <path class="buddy-part part-3" d="M183 143l-24 21"></path>
+                  <path class="buddy-part part-4" d="m189 143 24 21"></path>
+                  <path class="buddy-part part-5" d="m184 177-14 25"></path>
+                  <path class="buddy-part part-6" d="m188 177 14 25"></path>
+                  <path class="buddy-part part-7" d="m170 202-10 3"></path>
+                  <path class="buddy-part part-8" d="m202 202 10 3"></path>
+                </g>
+                <path d="M37 232h199" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" opacity=".15"></path>
+                <path d="M44 232h35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" opacity=".3"></path>
+              </svg>
+              <div class="illustration-caption" id="illustration-caption">Nosso amiguinho acredita em você!</div>
+            </div>
+            <div class="attempts-row">
+              <div class="attempts-copy">
+                <span class="attempts-icon" aria-hidden="true">♡</span>
+                <span><strong id="remaining-count">7</strong> tentativas restantes</span>
+              </div>
+              <div class="attempt-dots" id="attempt-dots" aria-hidden="true"></div>
+            </div>
+          </section>
+
+          <section class="game-card play-card" aria-label="Jogo de adivinhação">
+            <div class="hint-box" id="hint-box" hidden>
+              <span class="hint-icon" aria-hidden="true">✦</span>
+              <div><span class="hint-label">DICA</span><p id="hint-text"></p></div>
+            </div>
+            <div class="word-area">
+              <div class="word-slots" id="word-slots" aria-label="Palavra oculta"></div>
+              <p class="word-instruction" id="word-instruction">Escolha uma letra para começar</p>
+            </div>
+            <div class="keyboard-area">
+              <div class="keyboard-heading">
+                <span>ESCOLHA UMA LETRA</span>
+                <span class="physical-hint"><kbd>A</kbd>–<kbd>Z</kbd> no teclado</span>
+              </div>
+              <div class="letter-keyboard" id="letter-keyboard" role="group" aria-label="Teclado virtual de letras"></div>
+            </div>
+            <div class="chosen-area">
+              <span class="chosen-label">SUAS ESCOLHAS</span>
+              <div class="chosen-letters" id="chosen-letters" aria-live="polite" aria-label="Letras já escolhidas">
+                <span class="empty-choices">Ainda nenhuma — pode começar!</span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="game-live-region" id="game-live-region" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="result-overlay" id="result-overlay" hidden>
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-message">
+      <button class="result-close icon-button" id="result-close" type="button" aria-label="Fechar mensagem de resultado">×</button>
+      <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+      <p class="result-kicker" id="result-kicker"></p>
+      <h2 id="result-title"></h2>
+      <p class="result-message" id="result-message"></p>
+      <p class="answer-reveal" id="answer-reveal" hidden></p>
+      <div class="result-actions">
+        <button class="primary-button" id="same-word-button" type="button">Jogar de novo <span aria-hidden="true">↻</span></button>
+        <button class="secondary-button" id="new-word-button" type="button">Escolher outra palavra</button>
+      </div>
+    </div>
+  </div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
